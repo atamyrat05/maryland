@@ -1,0 +1,2 @@
+DROP TABLE sliders
+DROP TABLE users
