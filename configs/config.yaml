@@ -5,4 +5,5 @@ db:
   port: 5432
   username: postgres
   dbname: mary_land
+  password: mary_land
   sslmode: disable
