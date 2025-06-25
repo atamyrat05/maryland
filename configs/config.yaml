@@ -3,7 +3,7 @@ port: 8088
 db:
   host: localhost
   port: 5432
-  username: postgres
+  username: mary_land
   dbname: mary_land
   password: mary_land
   sslmode: disable
