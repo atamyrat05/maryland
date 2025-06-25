@@ -9,10 +9,12 @@ import (
 
 func CORSMiddleware() gin.HandlerFunc {
 	allowedOrigins := map[string]bool{
-		"http://localhost:3000": true,
-		"http://localhost:3001": true,
-		"http://localhost:3002": true,
-		"http://localhost:3003": true,
+		"http://localhost:3000":   true,
+		"http://localhost:3001":   true,
+		"http://localhost:3002":   true,
+		"http://localhost:3003":   true,
+		"http://10.192.6.33:8089": true,
+		"http://10.192.6.33:8087": true,
 	}
 
 	return func(c *gin.Context) {
