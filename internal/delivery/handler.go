@@ -53,7 +53,7 @@ func (h *Handler) InitRoutes() *gin.Engine {
 
 	router.Use(CORSMiddleware())
 
-	router.Static("/uploads", "./uploads")
+	router.Static("api/uploads", "./uploads")
 	//adminka
 	login := router.Group("api")
 	{
