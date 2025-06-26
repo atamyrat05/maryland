@@ -55,140 +55,144 @@ func (h *Handler) InitRoutes() *gin.Engine {
 
 	router.Static("/uploads", "./uploads")
 	//adminka
-	login := router.Group("login")
+	login := router.Group("api")
 	{
-		login.POST("/", h.login)
+		login.POST("/login/", h.login)
 	}
 
-	slider := router.Group("slider", h.UserIdentity)
+	api := router.Group("api")
 	{
-		slider.POST("/", h.createSlider)
-		slider.GET("/", h.getAllSliders)
-		slider.PUT("/:id", h.updateSlider)
-		slider.DELETE("/:id", h.deleteSlider)
-	}
 
-	home := router.Group("home", h.UserIdentity)
-	{
-		tradingTopic := home.Group("trading-topic")
+		slider := api.Group("slider", h.UserIdentity)
 		{
-			tradingTopic.POST("/", h.createTradingTopic)
-			tradingTopic.GET("/", h.getTradingTopics)
-			tradingTopic.PUT("/", h.updateTradingTopic)
-			tradingTopic.DELETE("/", h.deleteTradingTopic)
+			slider.POST("/", h.createSlider)
+			slider.GET("/", h.getAllSliders)
+			slider.PUT("/:id", h.updateSlider)
+			slider.DELETE("/:id", h.deleteSlider)
 		}
 
-		imageCollection := home.Group("image-collection")
+		home := api.Group("home", h.UserIdentity)
 		{
-			imageCollection.POST("/", h.createImageCollection)
-			imageCollection.GET("/", h.getAllImageCollections)
-			imageCollection.PUT("/:id", h.updateImageCollection)
-			imageCollection.DELETE("/:id", h.deleteImageCollection)
+			tradingTopic := home.Group("trading-topic")
+			{
+				tradingTopic.POST("/", h.createTradingTopic)
+				tradingTopic.GET("/", h.getTradingTopics)
+				tradingTopic.PUT("/", h.updateTradingTopic)
+				tradingTopic.DELETE("/", h.deleteTradingTopic)
+			}
+
+			imageCollection := home.Group("image-collection")
+			{
+				imageCollection.POST("/", h.createImageCollection)
+				imageCollection.GET("/", h.getAllImageCollections)
+				imageCollection.PUT("/:id", h.updateImageCollection)
+				imageCollection.DELETE("/:id", h.deleteImageCollection)
+			}
+
+			globalAgency := home.Group("global-agency")
+			{
+				globalAgency.POST("/", h.createGlobalAgency)
+				globalAgency.GET("/", h.getGlobalAgencies)
+				globalAgency.PUT("/", h.updateGlobalAgency)
+				globalAgency.DELETE("/", h.deleteGlobalAgency)
+			}
+			productInfo := home.Group("product-info")
+			{
+				productInfo.POST("/", h.createInfoProducts)
+				productInfo.GET("/", h.getAllProductInfo)
+				productInfo.PUT("/:id", h.updateProductInfo)
+				productInfo.DELETE("/:id", h.deleteProductInfo)
+			}
 		}
 
-		globalAgency := home.Group("global-agency")
+		aboutUs := api.Group("about-us", h.UserIdentity)
 		{
-			globalAgency.POST("/", h.createGlobalAgency)
-			globalAgency.GET("/", h.getGlobalAgencies)
-			globalAgency.PUT("/", h.updateGlobalAgency)
-			globalAgency.DELETE("/", h.deleteGlobalAgency)
-		}
-		productInfo := home.Group("product-info")
-		{
-			productInfo.POST("/", h.createInfoProducts)
-			productInfo.GET("/", h.getAllProductInfo)
-			productInfo.PUT("/:id", h.updateProductInfo)
-			productInfo.DELETE("/:id", h.deleteProductInfo)
-		}
-	}
-
-	aboutUs := router.Group("about-us", h.UserIdentity)
-	{
-		aboutUs.POST("/", h.createAboutUs)
-		aboutUs.GET("/", h.getAboutUs)
-		aboutUs.PUT("/", h.updateAboutUs)
-		aboutUs.DELETE("/", h.deleteAboutUs)
-	}
-
-	product := router.Group("product", h.UserIdentity)
-	{
-		product.POST("/", h.createOrgProduct)
-		product.GET("/", h.getAllOrgProduct)
-		product.PUT("/:id", h.updateOrgProduct)
-		product.DELETE("/:id", h.deleteOrgProduct)
-	}
-
-	galery := router.Group("galery", h.UserIdentity)
-	{
-		galery.POST("/", h.createGalery)
-		galery.GET("/", h.getAllGalery)
-		galery.DELETE("/:id", h.deleteGalery)
-	}
-
-	contact := router.Group("contact", h.UserIdentity)
-	{
-		contact.POST("/", h.createContact)
-		contact.GET("/", h.getContact)
-		contact.PUT("/", h.updateContact)
-		contact.DELETE("/", h.deleteContact)
-		contact.POST("/logo", h.createLogo)
-		contact.GET("/logo", h.getLogo)
-		contact.PUT("/logo", h.updateLogo)
-		contact.DELETE("/logo", h.deleteLogo)
-		contact.GET("/commentary", h.getCommentary)
-		contact.DELETE("/commentary/:id", h.deleteCommentary)
-	}
-
-	//website
-	home2 := router.Group("web-home")
-	{
-		slider2 := home2.Group("slider")
-		{
-			slider2.GET("/", h.getAllSliders)
+			aboutUs.POST("/", h.createAboutUs)
+			aboutUs.GET("/", h.getAboutUs)
+			aboutUs.PUT("/", h.updateAboutUs)
+			aboutUs.DELETE("/", h.deleteAboutUs)
 		}
 
-		tradingTopic2 := home2.Group("trading-topic")
+		product := api.Group("product", h.UserIdentity)
 		{
-			tradingTopic2.GET("/", h.getTradingTopics)
+			product.POST("/", h.createOrgProduct)
+			product.GET("/", h.getAllOrgProduct)
+			product.PUT("/:id", h.updateOrgProduct)
+			product.DELETE("/:id", h.deleteOrgProduct)
 		}
 
-		imageCollection2 := home2.Group("image-collection")
+		galery := api.Group("galery", h.UserIdentity)
 		{
-			imageCollection2.GET("/", h.getAllImageCollections)
+			galery.POST("/", h.createGalery)
+			galery.GET("/", h.getAllGalery)
+			galery.DELETE("/:id", h.deleteGalery)
 		}
 
-		globalAgency2 := home2.Group("global-agency")
+		contact := api.Group("contact", h.UserIdentity)
 		{
-			globalAgency2.GET("/", h.getGlobalAgencies)
+			contact.POST("/", h.createContact)
+			contact.GET("/", h.getContact)
+			contact.PUT("/", h.updateContact)
+			contact.DELETE("/", h.deleteContact)
+			contact.POST("/logo", h.createLogo)
+			contact.GET("/logo", h.getLogo)
+			contact.PUT("/logo", h.updateLogo)
+			contact.DELETE("/logo", h.deleteLogo)
+			contact.GET("/commentary", h.getCommentary)
+			contact.DELETE("/commentary/:id", h.deleteCommentary)
 		}
 
-		productInfo2 := home2.Group("product-info")
+		//website
+		home2 := api.Group("web-home")
 		{
-			productInfo2.GET("/", h.getAllProductInfo)
+			slider2 := home2.Group("slider")
+			{
+				slider2.GET("/", h.getAllSliders)
+			}
+
+			tradingTopic2 := home2.Group("trading-topic")
+			{
+				tradingTopic2.GET("/", h.getTradingTopics)
+			}
+
+			imageCollection2 := home2.Group("image-collection")
+			{
+				imageCollection2.GET("/", h.getAllImageCollections)
+			}
+
+			globalAgency2 := home2.Group("global-agency")
+			{
+				globalAgency2.GET("/", h.getGlobalAgencies)
+			}
+
+			productInfo2 := home2.Group("product-info")
+			{
+				productInfo2.GET("/", h.getAllProductInfo)
+			}
 		}
-	}
 
-	aboutUs2 := router.Group("web-about-us")
-	{
-		aboutUs2.GET("/", h.getAboutUs)
-	}
+		aboutUs2 := api.Group("web-about-us")
+		{
+			aboutUs2.GET("/", h.getAboutUs)
+		}
 
-	product2 := router.Group("web-product")
-	{
-		product2.GET("/", h.getAllOrgProduct)
-	}
+		product2 := api.Group("web-product")
+		{
+			product2.GET("/", h.getAllOrgProduct)
+		}
 
-	galery2 := router.Group("web-galery")
-	{
-		galery2.GET("/", h.getAllGalery)
-	}
+		galery2 := api.Group("web-galery")
+		{
+			galery2.GET("/", h.getAllGalery)
+		}
 
-	contact2 := router.Group("web-contact")
-	{
-		contact2.GET("/", h.getContactForWeb)
-		contact2.GET("/logo", h.getLogo)
-		contact2.POST("/commentary", h.createCommentary)
+		contact2 := api.Group("web-contact")
+		{
+			contact2.GET("/", h.getContactForWeb)
+			contact2.GET("/logo", h.getLogo)
+			contact2.POST("/commentary", h.createCommentary)
 
+		}
 	}
 
 	return router
