@@ -57,7 +57,7 @@ func (h *Handler) InitRoutes() *gin.Engine {
 	//adminka
 	login := router.Group("api")
 	{
-		login.POST("/login/", h.login)
+		login.GET("/login/", h.login)
 	}
 
 	api := router.Group("api")
